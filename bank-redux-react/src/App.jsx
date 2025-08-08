@@ -4,13 +4,13 @@ import Operation from './components/Operation.jsx';
 import {useState} from "react";
 
 function App() {
-    const [balance, setBalance] = useState( 0 );
+    /*const [balance, setBalance] = useState( 0 );
     const withdraw = sum => setBalance( prevBalance => prevBalance >= sum ? prevBalance - sum : prevBalance );
-    const deposit = sum => setBalance( prevBalance => prevBalance + sum );
+    const deposit = sum => setBalance( prevBalance => prevBalance + sum );*/
     return (
         <div>
-            <Balance balance={balance} />
-            <Operation deposit={deposit}withdraw={withdraw} />
+            <Balance/>
+            <Operation />
         </div>
     )
 }
