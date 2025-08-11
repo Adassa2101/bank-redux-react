@@ -1,18 +1,13 @@
 import {useState} from "react";
 import {deposit, withdraw} from "../actions/accountActions.js";
 import {useDispatch} from "react-redux";
-import {putQuote} from "../actions/quoteActions.js";
+
 
 const Operation = () => {
     const [sum, setSum] = useState( 0 );
     const dispatch = useDispatch();
 
     const fetchQuote = () => {
-        dispatch( putQuote( 'Pending...' ) );
-        fetch( 'https://api.gameofthronesquotes.xyz/v1/random' )
-            .then( response => response.json() )
-            .then( data => dispatch( data.sentence ) )
-            .catch( () => dispatch( putQuote( 'Failed to fetch quote' ) ) );
 
     }
     return (
@@ -35,7 +30,7 @@ const Operation = () => {
             </div>
             <div className={'flex justify-center'}>
                 <button
-                    onClick={fetchQuote}
+                    onClick={() => dispatch(fetchQuote())}
                     className={'bg-blue-300 hover:bg-blue-400 text-white font-bold text-lg rounded-lg px-9 py-2  mt-1'}>
                     get quote
                 </button>
